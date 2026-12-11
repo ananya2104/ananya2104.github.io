@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ananya Mishra</title>
+<meta name="description" content="Ananya Mishra writes about strategy, leadership and responsibility in business, and builds with artificial intelligence. MBA candidate at XLRI Jamshedpur.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #171412;
+    --soft-ink: #4a433d;
+    --muted: #8a8077;
+    --paper: #f5f0e8;
+    --cream: #fbf8f3;
+    --line: #e3dacd;
+    --wine: #7a1f3d;
+    --wine-deep: #4d1226;
+    --gold: #b08d57;
+    --blush: #ecd9d0;
+    --sage: #d9dfd2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Manrope", system-ui, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.7;
+    font-size: 16.5px;
+    overflow-x: hidden;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+  .serif { font-family: "Cormorant Garamond", Georgia, serif; }
+
+  /* Navigation */
+  nav {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(245, 240, 232, 0.88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 68px; }
+  .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .logo .mark {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--wine), var(--gold));
+    color: var(--cream); display: grid; place-items: center;
+    font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 17px; letter-spacing: 0.02em;
+  }
+  .logo span { white-space: nowrap; font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 22px; }
+  nav ul { list-style: none; display: flex; gap: 28px; }
+  nav ul a { text-decoration: none; color: var(--soft-ink); font-size: 14px; font-weight: 500; letter-spacing: 0.02em; }
+  nav ul a:hover { color: var(--wine); }
+
+  /* Hero */
+  header { position: relative; padding: 90px 0 70px; }
+  header .wrap { display: grid; grid-template-columns: 1.25fr 1fr; gap: 60px; align-items: center; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    color: var(--wine); font-weight: 600; font-size: 12.5px; letter-spacing: 0.16em; text-transform: uppercase;
+    margin-bottom: 22px;
+  }
+  .eyebrow::before { content: ""; width: 34px; height: 1px; background: var(--gold); }
+  h1 {
+    font-family: "Cormorant Garamond", serif; font-weight: 500;
+    font-size: clamp(42px, 6vw, 70px); line-height: 1.04; letter-spacing: -0.01em;
+    margin-bottom: 26px;
+  }
+  h1 em { color: var(--wine); font-style: italic; }
+  .lead { color: var(--soft-ink); font-size: 18px; max-width: 540px; }
+  .buttons { margin-top: 34px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    padding: 13px 26px; border-radius: 999px; text-decoration: none;
+    font-weight: 600; font-size: 14px; letter-spacing: 0.02em;
+    border: 1px solid var(--ink); transition: all 0.25s;
+  }
+  .btn.primary { background: var(--ink); color: var(--cream); }
+  .btn.primary:hover { background: var(--wine); border-color: var(--wine); }
+  .btn.ghost:hover { border-color: var(--wine); color: var(--wine); }
+
+  .art { position: relative; height: 460px; }
+  .arch {
+    position: absolute; inset: 0 40px 0 40px;
+    border-radius: 220px 220px 24px 24px;
+    background:
+      radial-gradient(circle at 30% 25%, rgba(255,255,255,0.35), transparent 45%),
+      linear-gradient(160deg, var(--wine) 0%, var(--wine-deep) 55%, #2a0c16 100%);
+    overflow: hidden;
+    box-shadow: 0 30px 60px -20px rgba(77, 18, 38, 0.45);
+  }
+  .arch::after {
+    content: ""; position: absolute; inset: 18px;
+    border: 1px solid rgba(176, 141, 87, 0.55);
+    border-radius: 204px 204px 14px 14px;
+  }
+  .arch .mono {
+    position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-55%);
+    text-align: center; color: rgba(251, 248, 243, 0.95);
+    font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 150px; line-height: 1;
+  }
+  .arch .sub {
+    position: absolute; left: 0; right: 0; top: 74%; text-align: center;
+    color: var(--gold); font-size: 11.5px; letter-spacing: 0.32em; text-transform: uppercase; font-weight: 600;
+  }
+  .orb { position: absolute; border-radius: 50%; filter: blur(2px); }
+  .orb.one { width: 120px; height: 120px; background: var(--blush); top: -18px; right: 0; z-index: -1; }
+  .orb.two { width: 90px; height: 90px; background: var(--sage); bottom: 40px; left: 0; z-index: -1; }
+  .badge {
+    position: absolute; left: -10px; bottom: -26px; z-index: 2;
+    background: var(--cream); border: 1px solid var(--line); border-radius: 16px;
+    padding: 14px 18px; display: flex; gap: 12px; align-items: center;
+    box-shadow: 0 14px 30px -14px rgba(23,20,18,0.25); text-decoration: none; max-width: 250px;
+  }
+  .badge .star {
+    flex: none; width: 36px; height: 36px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), #d9bf8f); display: grid; place-items: center; color: var(--cream);
+  }
+  .badge b { display: block; font-size: 13.5px; line-height: 1.3; }
+  .badge small { color: var(--muted); font-size: 12px; }
+  .badge:hover { border-color: var(--gold); }
+  .chip-float {
+    position: absolute; right: -6px; top: 90px; z-index: 2;
+    background: var(--ink); color: var(--cream); border-radius: 999px;
+    padding: 10px 16px; font-size: 12.5px; font-weight: 600; letter-spacing: 0.03em;
+    box-shadow: 0 12px 26px -12px rgba(23,20,18,0.5);
+  }
+  .chip-float i { color: var(--gold); font-style: normal; margin-right: 6px; }
+
+  /* Ribbon */
+  .ribbon { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--cream); overflow: hidden; }
+  .ribbon .track { display: flex; gap: 56px; width: max-content; padding: 20px 0; animation: slide 38s linear infinite; }
+  .ribbon span {
+    font-family: "Cormorant Garamond", serif; font-size: 24px; font-style: italic; color: var(--soft-ink); white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 56px;
+  }
+  .ribbon span::after { content: "✦"; color: var(--gold); font-style: normal; font-size: 14px; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+  /* Sections */
+  section { padding: 100px 0; }
+  .head { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 44px; flex-wrap: wrap; }
+  .num { color: var(--gold); font-weight: 600; font-size: 13px; letter-spacing: 0.2em; margin-bottom: 10px; }
+  h2 { font-family: "Cormorant Garamond", serif; font-weight: 500; font-size: clamp(36px, 4.6vw, 52px); line-height: 1.05; }
+  h2 em { color: var(--wine); }
+  .head p { color: var(--muted); max-width: 380px; font-size: 15.5px; }
+
+  /* Stats */
+  .stats { background: var(--ink); color: var(--cream); padding: 64px 0; }
+  .stats .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
+  .stat { border-left: 1px solid rgba(176,141,87,0.4); padding-left: 22px; }
+  .stat b { display: block; font-family: "Cormorant Garamond", serif; font-weight: 500; font-size: 48px; line-height: 1; color: var(--gold); margin-bottom: 10px; }
+  .stat span { font-size: 14px; color: rgba(251,248,243,0.75); }
+
+  /* Pinned writing */
+  .pinned { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .post {
+    display: flex; flex-direction: column; text-decoration: none;
+    background: var(--cream); border: 1px solid var(--line); border-radius: 20px; overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .post:hover { transform: translateY(-6px); box-shadow: 0 24px 40px -24px rgba(23,20,18,0.35); }
+  .cover { height: 170px; position: relative; overflow: hidden; }
+  .cover .big {
+    position: absolute; right: 18px; bottom: -22px;
+    font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 130px; line-height: 1; color: rgba(255,255,255,0.22);
+  }
+  .cover .tag {
+    position: absolute; left: 18px; top: 18px;
+    background: rgba(251,248,243,0.92); color: var(--ink); border-radius: 999px;
+    font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 12px;
+  }
+  .c1 { background: radial-gradient(circle at 80% 20%, #c79a62 0, transparent 50%), linear-gradient(135deg, #2b2420, #171412); }
+  .c2 { background: radial-gradient(circle at 20% 80%, #d8b6a6 0, transparent 55%), linear-gradient(135deg, var(--wine), var(--wine-deep)); }
+  .c3 { background: radial-gradient(circle at 75% 75%, #e8e2c9 0, transparent 50%), linear-gradient(135deg, #3d4f45, #23302a); }
+  .cover svg { position: absolute; left: 18px; bottom: 18px; opacity: 0.85; }
+  .post .body { padding: 24px 24px 28px; display: flex; flex-direction: column; flex: 1; }
+  .meta { font-size: 12.5px; color: var(--muted); letter-spacing: 0.02em; margin-bottom: 10px; }
+  .post h4 { font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 24px; line-height: 1.2; margin-bottom: 12px; }
+  .post p { color: var(--soft-ink); font-size: 15px; flex: 1; }
+  .read { margin-top: 18px; font-size: 13px; font-weight: 700; color: var(--wine); letter-spacing: 0.04em; }
+
+  /* Article index */
+  .index { margin-top: 70px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; }
+  .theme h3 {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--wine);
+    padding-bottom: 14px; border-bottom: 1px solid var(--ink); margin-bottom: 6px;
+  }
+  .theme h3 i { width: 9px; height: 9px; border-radius: 50%; background: var(--gold); }
+  .theme a { display: block; text-decoration: none; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .theme a h4 { font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 20px; line-height: 1.25; margin-bottom: 4px; transition: color 0.2s; }
+  .theme a:hover h4 { color: var(--wine); }
+  .theme .meta { margin: 0; }
+
+  /* About */
+  .about { background: var(--cream); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .about .grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 70px; align-items: start; }
+  .quote {
+    font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 32px; line-height: 1.3; color: var(--wine);
+    border-left: 2px solid var(--gold); padding-left: 26px; margin-top: 26px;
+  }
+  .about p { color: var(--soft-ink); }
+  .about p + p { margin-top: 18px; }
+
+  /* Newsletter */
+  .letter {
+    position: relative; overflow: hidden;
+    background: linear-gradient(135deg, var(--wine) 0%, var(--wine-deep) 100%);
+    color: var(--cream); border-radius: 28px; padding: 64px;
+    display: grid; grid-template-columns: 1.3fr 1fr; gap: 50px; align-items: center;
+  }
+  .letter::before {
+    content: ""; position: absolute; width: 380px; height: 380px; border-radius: 50%;
+    border: 1px solid rgba(176,141,87,0.4); right: -120px; top: -160px;
+  }
+  .letter::after {
+    content: ""; position: absolute; width: 260px; height: 260px; border-radius: 50%;
+    border: 1px solid rgba(176,141,87,0.3); right: -40px; top: -80px;
+  }
+  .letter .num { color: var(--gold); }
+  .letter h2 { color: var(--cream); margin-bottom: 18px; }
+  .letter p { color: rgba(251,248,243,0.82); }
+  .letter .btn.primary { background: var(--cream); color: var(--wine-deep); border-color: var(--cream); margin-top: 28px; display: inline-block; }
+  .letter .btn.primary:hover { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+  .series {
+    position: relative; z-index: 1;
+    background: rgba(251,248,243,0.08); border: 1px solid rgba(251,248,243,0.18);
+    border-radius: 20px; padding: 30px;
+  }
+  .series b { display: block; font-family: "Cormorant Garamond", serif; font-size: 64px; line-height: 1; color: var(--gold); font-weight: 500; }
+  .series span { display: block; font-weight: 700; margin: 8px 0 10px; }
+  .series p { font-size: 14.5px; }
+
+  /* Builds */
+  .builds { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+  .build {
+    display: flex; gap: 20px; text-decoration: none;
+    background: var(--cream); border: 1px solid var(--line); border-radius: 20px; padding: 28px;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+  .build:hover { transform: translateY(-4px); border-color: var(--gold); }
+  .icon { flex: none; width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; }
+  .i1 { background: var(--blush); color: var(--wine); }
+  .i2 { background: #efe3cc; color: #7a5a24; }
+  .i3 { background: var(--sage); color: #2f4a3c; }
+  .i4 { background: #e6dcef; color: #4f3770; }
+  .build h4 { font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 25px; line-height: 1.1; margin-bottom: 8px; }
+  .build p { color: var(--soft-ink); font-size: 14.5px; }
+  .build .go { display: inline-block; margin-top: 12px; font-size: 12.5px; font-weight: 700; color: var(--wine); letter-spacing: 0.06em; text-transform: uppercase; }
+
+  /* Timeline */
+  .timeline { list-style: none; position: relative; }
+  .timeline::before { content: ""; position: absolute; left: 150px; top: 6px; bottom: 6px; width: 1px; background: var(--line); }
+  .timeline li { display: grid; grid-template-columns: 150px 1fr; gap: 44px; padding-bottom: 44px; position: relative; }
+  .timeline li::after {
+    content: ""; position: absolute; left: 144px; top: 6px; width: 13px; height: 13px; border-radius: 50%;
+    background: var(--paper); border: 2px solid var(--wine);
+  }
+  .when { font-size: 13px; font-weight: 600; color: var(--gold); letter-spacing: 0.06em; text-transform: uppercase; padding-top: 2px; }
+  .timeline h4 { font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 26px; line-height: 1.15; margin-bottom: 4px; }
+  .org { font-size: 13.5px; color: var(--wine); font-weight: 600; margin-bottom: 10px; }
+  .timeline p { color: var(--soft-ink); font-size: 15.5px; }
+  .timeline p a { color: var(--wine); }
+
+  /* Contact */
+  .contact { text-align: center; }
+  .contact h2 { font-size: clamp(44px, 7vw, 84px); margin: 6px 0 22px; }
+  .contact p { color: var(--soft-ink); }
+  .contact .buttons { justify-content: center; }
+  footer { padding: 34px 0 50px; color: var(--muted); font-size: 13.5px; border-top: 1px solid var(--line); }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+  /* Reveal on scroll */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    header .wrap, .about .grid, .letter { grid-template-columns: 1fr; }
+    .art { height: 400px; margin-bottom: 40px !important; max-width: 420px; margin: 10px auto 0; width: 100%; }
+    .pinned, .index { grid-template-columns: 1fr; }
+    .stats .grid { grid-template-columns: repeat(2, 1fr); row-gap: 40px; }
+    .builds { grid-template-columns: 1fr; }
+    .letter { padding: 40px 28px; }
+  }
+  @media (max-width: 640px) {
+    nav ul { gap: 16px; }
+    nav ul li:nth-child(2), nav ul li:nth-child(3), nav ul li:nth-child(4) { display: none; }
+    .logo span { font-size: 19px; }
+    header { padding: 56px 0 40px; }
+    section { padding: 70px 0; }
+    .timeline::before { left: 6px; }
+    .timeline li { grid-template-columns: 1fr; gap: 6px; padding-left: 34px; }
+    .timeline li::after { left: 0; }
+    .badge { left: 0; }
+    .arch .sub { letter-spacing: 0.2em; font-size: 10px; }
+    .chip-float { right: 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo"><div class="mark">AM</div><span>Ananya Mishra</span></a>
+    <ul>
+      <li><a href="#writing">Writing</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#building">Building</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Strategy · Writing · Building</div>
+      <h1>I write about how businesses <em>think long term</em>, and what they owe the people around them.</h1>
+      <p class="lead">Engineer turned strategist. Second-year MBA at XLRI Jamshedpur, joining Accenture Strategy and Consulting. I also build things with artificial intelligence, and write about what I learn along the way.</p>
+      <div class="buttons">
+        <a href="#writing" class="btn primary">Read my writing</a>
+        <a href="https://www.linkedin.com/in/ananya-mishra-5412aa19b" class="btn ghost" target="_blank" rel="noopener">Connect on LinkedIn</a>
+      </div>
+    </div>
+    <div class="art">
+      <div class="orb one"></div>
+      <div class="orb two"></div>
+      <div class="arch">
+        <div class="mono">Am</div>
+        <div class="sub">Strategist · Writer · Builder</div>
+      </div>
+      <div class="chip-float"><i>✦</i>Accenture Strategy, incoming</div>
+      <a class="badge" href="https://insideiim.com/ananya-mishra-xlri-50-most-employable-mba-graduates-2027" target="_blank" rel="noopener">
+        <div class="star">★</div>
+        <div><b>50 Most Employable MBA Graduates 2027</b><small>InsideIIM · read the feature</small></div>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="ribbon">
+  <div class="track">
+    <span>Accenture Strategy and Consulting</span><span>PwC India</span><span>XLRI Jamshedpur</span><span>Xplore by XLRI</span><span>Reflections</span><span>InsideIIM</span><span>Nokia</span><span>VJTI Mumbai</span>
+    <span>Accenture Strategy and Consulting</span><span>PwC India</span><span>XLRI Jamshedpur</span><span>Xplore by XLRI</span><span>Reflections</span><span>InsideIIM</span><span>Nokia</span><span>VJTI Mumbai</span>
+  </div>
+</div>
+
+<section id="writing">
+  <div class="wrap">
+    <div class="head reveal">
+      <div>
+        <div class="num">01 · WRITING</div>
+        <h2>Selected <em>essays</em></h2>
+      </div>
+      <p>On strategy, leadership, responsibility and the policy questions that shape business in India.</p>
+    </div>
+
+    <div class="pinned">
+      <a class="post reveal" href="https://xplore.xlri.ac.in/students-insight/from-battlefields-to-boardrooms-rethinking-strategy-for-the-ai-era" target="_blank" rel="noopener">
+        <div class="cover c1">
+          <div class="tag">Strategy</div>
+          <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#f5f0e8" stroke-width="1.3"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="#f5f0e8"/></svg>
+          <div class="big">i</div>
+        </div>
+        <div class="body">
+          <div class="meta">Xplore by XLRI · 15 September 2026</div>
+          <h4>From Battlefields to Boardrooms: Rethinking Strategy for the AI Era</h4>
+          <p>Strategies now go stale faster than ever. The companies that last anchor themselves in principles, not plans.</p>
+          <div class="read">Read the essay →</div>
+        </div>
+      </a>
+      <a class="post reveal" href="https://reflections.live/articles/28005/the-city-built-on-a-letter-by-ananya-mishra-33501-mw0kyewu.html" target="_blank" rel="noopener">
+        <div class="cover c2">
+          <div class="tag">Business history</div>
+          <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#f5f0e8" stroke-width="1.3"><rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="M4 7l8 6 8-6"/></svg>
+          <div class="big">ii</div>
+        </div>
+        <div class="body">
+          <div class="meta">Reflections · 3 November 2026</div>
+          <h4>The City Built on a Letter</h4>
+          <p>How a 1902 letter from Jamsetji Tata shaped Jamshedpur, and why responsibility belongs in a business's design from day one.</p>
+          <div class="read">Read the essay →</div>
+        </div>
+      </a>
+      <a class="post reveal" href="https://reflections.live/articles/28005/why-redrawing-indias-electoral-map-feels-so-personal-by-ananya-mishra-33882-mx5yawvg.html" target="_blank" rel="noopener">
+        <div class="cover c3">
+          <div class="tag">Policy</div>
+          <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#f5f0e8" stroke-width="1.3"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>
+          <div class="big">iii</div>
+        </div>
+        <div class="body">
+          <div class="meta">Reflections · 2 December 2026</div>
+          <h4>Why Redrawing India's Electoral Map Feels So Personal</h4>
+          <p>A family argument at a Chennai wedding opens up the hardest question in Indian federalism: fairness to states or equality of votes.</p>
+          <div class="read">Read the essay →</div>
+        </div>
+      </a>
+    </div>
+
+    <div class="index">
+      <div class="theme reveal">
+        <h3><i></i>Strategy and leadership</h3>
+        <a href="https://xplore.xlri.ac.in/students-insight/from-battlefields-to-boardrooms-rethinking-strategy-for-the-ai-era" target="_blank" rel="noopener">
+          <h4>From Battlefields to Boardrooms: Rethinking Strategy for the AI Era</h4>
+          <div class="meta">Xplore by XLRI · 15 September 2026</div>
+        </a>
+        <a href="https://xplore.xlri.ac.in/insights/the-quarter-vs-the-vision-a-cxos-balancing-act" target="_blank" rel="noopener">
+          <h4>The Quarter vs the Vision: A CXO's Balancing Act</h4>
+          <div class="meta">Xplore by XLRI · 31 December 2025</div>
+        </a>
+      </div>
+      <div class="theme reveal">
+        <h3><i></i>Business and responsibility</h3>
+        <a href="https://reflections.live/articles/28005/the-city-built-on-a-letter-by-ananya-mishra-33501-mw0kyewu.html" target="_blank" rel="noopener">
+          <h4>The City Built on a Letter</h4>
+          <div class="meta">Reflections · 3 November 2026</div>
+        </a>
+        <a href="https://xplore.xlri.ac.in/insights/beyond-profits-csr-and-ethics-as-pillars-of-leadership" target="_blank" rel="noopener">
+          <h4>Beyond Profits: CSR and Ethics as Pillars of Leadership</h4>
+          <div class="meta">Xplore by XLRI · 30 August 2025</div>
+        </a>
+      </div>
+      <div class="theme reveal">
+        <h3><i></i>Policy, economics and history</h3>
+        <a href="https://reflections.live/articles/28005/why-redrawing-indias-electoral-map-feels-so-personal-by-ananya-mishra-33882-mx5yawvg.html" target="_blank" rel="noopener">
+          <h4>Why Redrawing India's Electoral Map Feels So Personal</h4>
+          <div class="meta">Reflections · 2 December 2026</div>
+        </a>
+        <a href="https://reflections.live/articles/28005/starving-in-the-midst-of-plenty-how-amartya-sen-rewrote-the-story-of-the-1943-bengal-famine-by-ananya-mishra-33973-mxbxj4y2.html" target="_blank" rel="noopener">
+          <h4>Starving in the Midst of Plenty: How Amartya Sen Rewrote the Story of the 1943 Bengal Famine</h4>
+          <div class="meta">Reflections · 6 December 2026</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="wrap grid">
+    <div class="stat reveal"><b>3 years</b><span>at PwC, promoted to Senior Associate</span></div>
+    <div class="stat reveal"><b>$1.16M</b><span>in yearly savings from automation I led</span></div>
+    <div class="stat reveal"><b>580+</b><span>readers of ByteWise Briefing</span></div>
+    <div class="stat reveal"><b>4</b><span>working prototypes built with artificial intelligence</span></div>
+  </div>
+</div>
+
+<section id="about" class="about">
+  <div class="wrap grid">
+    <div class="reveal">
+      <div class="num">02 · ABOUT</div>
+      <h2>From engineering to <em>strategy</em></h2>
+      <div class="quote">"When good work becomes cheap, taste and judgement are the edge."</div>
+    </div>
+    <div class="reveal">
+      <p>I trained as an engineer at VJTI Mumbai. In 2024 I had places at the University of Michigan and the University of Massachusetts Amherst for a master's in engineering, and I turned both down. Two years into my job at PwC, I had noticed that the part of the work that excited me was never the technology on its own. It was why a business needed it, and what would change once it was in place.</p>
+      <p>That pull brought me to XLRI Jamshedpur. My MBA teaches me how to analyse a business. What it doesn't teach is how to build one, so I'm teaching myself that by prototyping with artificial intelligence at hackathons. The lesson so far is that artificial intelligence makes building fast, but judgement is what makes it useful.</p>
+      <p>I write because it's how I think. The same questions keep pulling me back: how companies balance this quarter against the next decade, what businesses owe the people and places around them, and what still sets people apart when good work becomes cheap.</p>
+    </div>
+  </div>
+</section>
+
+<section id="newsletter">
+  <div class="wrap">
+    <div class="letter reveal">
+      <div style="position:relative;z-index:1">
+        <div class="num">03 · NEWSLETTER</div>
+        <h2>ByteWise <em style="color:var(--gold)">Briefing</em></h2>
+        <p>My fortnightly LinkedIn newsletter on technology, books, skills and ideas, read by more than 580 subscribers. Recent editions look at the many sides of artificial intelligence at work, beyond helping us write faster: building prototypes, acting on our behalf and stress-testing ideas.</p>
+        <a href="https://www.linkedin.com/newsletters/bytewise-briefing-7145251604953305088/" class="btn primary" target="_blank" rel="noopener">Subscribe on LinkedIn</a>
+      </div>
+      <div class="series">
+        <b>20</b>
+        <span>A LinkedIn series on artificial intelligence at work</span>
+        <p>Across banking, consulting, marketing and media. Each post has one idea, where it comes from, and one thing you can try in ten minutes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="building">
+  <div class="wrap">
+    <div class="head reveal">
+      <div>
+        <div class="num">04 · BUILDING</div>
+        <h2>Things I've <em>built</em></h2>
+      </div>
+      <p>Working prototypes from hackathons and competitions. The code was fast; the decisions about who to build for were the real work.</p>
+    </div>
+    <div class="builds">
+      <a class="build reveal" href="https://ananya2104.github.io/awaaz-diary/" target="_blank" rel="noopener">
+        <div class="icon i1"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></div>
+        <div>
+          <h4>Awaaz Diary</h4>
+          <p>A health register that village health workers keep by talking. A worker describes a visit in her own dialect, and it fills in the record, asks out loud about anything missing and works over an ordinary phone call. Submitted to Scaler's Build for Bharat.</p>
+          <span class="go">Try the prototype →</span>
+        </div>
+      </a>
+      <a class="build reveal" href="https://ananya2104.github.io/hisaab/" target="_blank" rel="noopener">
+        <div class="icon i2"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 5h10M7 9h10M7 5c4 0 6 2 6 4s-2 4-6 4l7 7"/></svg></div>
+        <div>
+          <h4>Hisaab</h4>
+          <p>A personal finance coach that lets you hear from two future versions of yourself. Built at the Product Space Agentic AI Hackathon 2026.</p>
+          <span class="go">Try the prototype →</span>
+        </div>
+      </a>
+      <a class="build reveal" href="https://lnkd.in/p/dycqKdQA" target="_blank" rel="noopener">
+        <div class="icon i3"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></div>
+        <div>
+          <h4>Voice assistant for travel agents</h4>
+          <p>A voice-first tool for India's neighbourhood travel agents, who run their business on the phone rather than on a screen.</p>
+          <span class="go">Watch the demo →</span>
+        </div>
+      </a>
+      <a class="build reveal" href="https://ananya2104.github.io/tapri-rx/" target="_blank" rel="noopener">
+        <div class="icon i4"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div>
+        <div>
+          <h4>The Snack Prescription</h4>
+          <p>An interactive receipt that reads your mood and prints the Mondelēz snack you need. Built with my team for Mondelēz Maestros 2026.</p>
+          <span class="go">Try the prototype →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="work" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head reveal">
+      <div>
+        <div class="num">05 · EXPERIENCE</div>
+        <h2>Along the <em>way</em></h2>
+      </div>
+    </div>
+    <ul class="timeline">
+      <li class="reveal">
+        <div class="when">2025 to 2027</div>
+        <div>
+          <h4>Master of Business Administration</h4>
+          <div class="org">XLRI Jamshedpur</div>
+          <p>Senior Executive Member of the Committee for Public Policy Research. Case competitions include Asian Paints Canvas, The Ken's The Great Rewiring and Capgemini Reflexion. Named in <a href="https://insideiim.com/ananya-mishra-xlri-50-most-employable-mba-graduates-2027" target="_blank" rel="noopener">InsideIIM's 50 Most Employable MBA Graduates 2027</a>.</p>
+        </div>
+      </li>
+      <li class="reveal">
+        <div class="when">May to June 2026</div>
+        <div>
+          <h4>Management Consulting Analyst</h4>
+          <div class="org">Accenture Strategy and Consulting</div>
+          <p>Spent my summer in the Workforce Transformation practice in Mumbai, helping a global life sciences company rethink how much capacity it needs and how its teams should be organised as artificial intelligence takes on more of the work. Offered a full-time role at the end of it.</p>
+        </div>
+      </li>
+      <li class="reveal">
+        <div class="when">2022 to 2025</div>
+        <div>
+          <h4>Associate</h4>
+          <div class="org">PwC India</div>
+          <p>Three years in the enterprise cybersecurity operations team, delivering more than fifteen automation and analytics projects for over 150 PwC member firms across seven global territories. I merged 74 infrastructure reports from five teams into a single reporting app, saving $800,000 a year, and automated compliance workflows that unlocked another $360,000. My dashboards for chief information security officers cut service-level breaches by 28 percent. Promoted to Senior Associate before leaving for my MBA.</p>
+        </div>
+      </li>
+      <li class="reveal">
+        <div class="when">Summer 2021</div>
+        <div>
+          <h4>Intern</h4>
+          <div class="org">Nokia</div>
+          <p>Helped build a database for more than ten million telecom records, making retrieval 60 percent faster, and cut missed contract renewals by 70 percent.</p>
+        </div>
+      </li>
+      <li class="reveal">
+        <div class="when">Until 2022</div>
+        <div>
+          <h4>Bachelor of Technology</h4>
+          <div class="org">VJTI Mumbai · Electronics and Telecommunication</div>
+          <p>Outside class, I was Rotaract District Joint Editorial Director, mentoring editors across more than 80 clubs.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="contact" class="contact" style="background:var(--cream);border-top:1px solid var(--line)">
+  <div class="wrap reveal">
+    <div class="num">06 · CONTACT</div>
+    <h2>Let's <em>talk</em></h2>
+    <p>About strategy, writing, or anything I've published here.</p>
+    <div class="buttons">
+      <a href="mailto:ananyamishra2104@gmail.com" class="btn primary">ananyamishra2104@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ananya-mishra-5412aa19b" class="btn ghost" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/ananya2104" class="btn ghost" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>© 2026 Ananya Mishra</span><span>Written and built in Jamshedpur</span></div>
+</footer>
+
+<script>
+  const items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    items.forEach(el => io.observe(el));
+  } else {
+    items.forEach(el => el.classList.add('in'));
+  }
+</script>
+</body>
+</html>
